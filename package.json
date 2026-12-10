@@ -1,0 +1,29 @@
+{
+  "name": "devtinder",
+  "version": "1.0.0",
+  "description": "Dev Tinder BackEnd",
+  "keywords": [
+    "node",
+    "javascript",
+    "express"
+  ],
+  "homepage": "https://github.com/chandrashekhar240/DevTinder#readme",
+  "bugs": {
+    "url": "https://github.com/chandrashekhar240/DevTinder/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chandrashekhar240/DevTinder.git"
+  },
+  "license": "ISC",
+  "author": "Charu joshi",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start" : "node src/app.js",
+    "dev" : "nodemon src/app.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
