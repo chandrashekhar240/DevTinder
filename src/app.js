@@ -5,16 +5,15 @@ const {adminAuth , userAuth} = require("./middlewares/auth");
 
 app.use("/admin" , adminAuth);
 
-app.get("/user/data" ,userAuth, (req,res,next) => {
-    res.send("user data send");
+app.get("/user" , (req , res , next) => {
+    throw new Error("xyzx");
+    res.send("hello user")
 })
 
-app.post("/user/login" , (req ,res) =>{
-    res.send("user logged in successfully")
-})
-
-app.get("/admin/getAllData" , (req , res) => {
-    res.send("all data sent");
+app.use("/" , (err , req ,res , next) => {
+    if(err){
+        res.status(500).send("opps an error occured");
+    }
 })
 
 app.listen(3000 , () => {
