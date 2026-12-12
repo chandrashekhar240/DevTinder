@@ -1,19 +1,21 @@
 const express = require('express');
 const app = express();
 
-app.get("/test" , (req , res) => {
-    res.send("hello world from test route");
+const {adminAuth , userAuth} = require("./middlewares/auth");
+
+app.use("/admin" , adminAuth);
+
+app.get("/user/data" ,userAuth, (req,res,next) => {
+    res.send("user data send");
 })
 
-app.post("/user" , (req , res) => {
-    console.log(req.body);
-    res.send("data saved to database successfuly");
+app.post("/user/login" , (req ,res) =>{
+    res.send("user logged in successfully")
 })
 
-app.delete("/user" , (req , res) => {
-    res.send("data deleted from database successfuly");
+app.get("/admin/getAllData" , (req , res) => {
+    res.send("all data sent");
 })
-
 
 app.listen(3000 , () => {
     console.log("server is running on port 3000");
