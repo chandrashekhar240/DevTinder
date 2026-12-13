@@ -1,21 +1,37 @@
 const express = require('express');
+const connectDB = require("./config/database");
 const app = express();
+const User = require("./models/user");
 
 const {adminAuth , userAuth} = require("./middlewares/auth");
 
-app.use("/admin" , adminAuth);
+app.post("/signup" ,async (req , res) => {
+    const User = new User({
+        firstName : "saumya",
+        lastName : "mishra",
+        email : "saumyamishra@mail.com",
+        password : "saumya@3",
+        age : 22,
+    })
 
-app.get("/user" , (req , res , next) => {
-    throw new Error("xyzx");
-    res.send("hello user")
-})
-
-app.use("/" , (err , req ,res , next) => {
-    if(err){
-        res.status(500).send("opps an error occured");
+    try{
+        await User.save();
+    res.send("user created successfully");
+    }
+    catch(err){
+        res.status(400).send("error savig user :" + err.message);
     }
 })
 
-app.listen(3000 , () => {
+connectDB().then(() => {
+    console.log("database connected successfully");
+    app.listen(3000 , () => {
     console.log("server is running on port 3000");
+})
+})
+
+
+.catch((err) => {
+    console.log(err);
+    console.log("database connection failed");
 })
