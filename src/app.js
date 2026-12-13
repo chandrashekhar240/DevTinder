@@ -5,17 +5,13 @@ const User = require("./models/user");
 
 const {adminAuth , userAuth} = require("./middlewares/auth");
 
+app.use(express.json());
+
 app.post("/signup" ,async (req , res) => {
-    const User = new User({
-        firstName : "saumya",
-        lastName : "mishra",
-        email : "saumyamishra@mail.com",
-        password : "saumya@3",
-        age : 22,
-    })
+    const user = new User(req.body);
 
     try{
-        await User.save();
+        await user.save();
     res.send("user created successfully");
     }
     catch(err){
