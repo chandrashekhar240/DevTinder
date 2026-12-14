@@ -19,6 +19,37 @@ app.post("/signup" ,async (req , res) => {
     }
 })
 
+
+app.get("/user" , async (req , res) => {
+    try{
+        const userEmail = req.body.email;
+        const user = await User.findOne({email : userEmail})
+        if(!user){
+            res.status(404).send("user not found");
+        }
+        res.send(user);
+    }
+    catch(err){
+        res.status(400).send("error finding user :" + err.message);
+    }
+})
+
+app.get("/feed" , async(req , res) => {
+    try{
+        const users = await User.find();
+        if(users.length === 0){
+            res.status(404).send("users not found");
+        }
+        else{
+        res.send(users);
+        }
+    }
+    catch(err){
+        res.status(400).send("error finding users :" + err.message);
+    }
+
+})
+
 connectDB().then(() => {
     console.log("database connected successfully");
     app.listen(3000 , () => {
