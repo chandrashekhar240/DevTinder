@@ -1,0 +1,14 @@
+$kind: http-request
+name: /user
+url: http://localhost:3000/user
+method: PATCH
+body:
+  type: json
+  content: "{\r
+
+    \    \"userId\" : \"6b1ea1ea20f5f1c4f4419f25\",\r
+
+    \    \"firstName\" : \"Chaaaru\"\r
+
+    }"
+order: 4000

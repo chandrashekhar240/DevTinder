@@ -50,6 +50,30 @@ app.get("/feed" , async(req , res) => {
 
 })
 
+app.delete("/user" , async(req , res) => {
+    const userId = req.body.userId;
+    try{
+        const user = await User.findByIdAndDelete(userId);
+        res.send("user deleted successfully");
+    }
+    catch(err){
+        res.status(400).send("error deleting user :" + err.message);
+    }
+})
+
+app.patch("/user" , async(req , res) => {
+    const userId = req.body.userId;
+    const email = req.body.email;
+    const data = req.body;
+    try{
+        const user = await User.findOneAndUpdate({email : email} , data);
+        res.send("user updated successfully");
+    }
+    catch(err){
+        res.status(400).send("error updating user :" + err.message);
+    }
+})
+
 connectDB().then(() => {
     console.log("database connected successfully");
     app.listen(3000 , () => {
