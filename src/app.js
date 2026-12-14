@@ -61,12 +61,17 @@ app.delete("/user" , async(req , res) => {
     }
 })
 
-app.patch("/user" , async(req , res) => {
-    const userId = req.body.userId;
-    const email = req.body.email;
+app.patch("/user/:userId" , async(req , res) => {
+    const userId = req.params?.userId;
     const data = req.body;
+
     try{
-        const user = await User.findOneAndUpdate({email : email} , data);
+        const ALLOWED_UPDATES = ["skills" , "about" , "age"];
+        const isUpdateAllowed = Object.keys(data).every((key) => ALLOWED_UPDATES.includes(key));
+        if(!isUpdateAllowed){
+            throw new Error("invalid updates");
+        }
+        const user = await User.findOneAndUpdate({ _id: userId }, data, { runValidators: true });
         res.send("user updated successfully");
     }
     catch(err){
