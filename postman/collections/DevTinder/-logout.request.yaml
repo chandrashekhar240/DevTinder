@@ -1,0 +1,5 @@
+$kind: http-request
+name: /logout
+url: http://localhost:3000/logut
+method: POST
+order: 10000
