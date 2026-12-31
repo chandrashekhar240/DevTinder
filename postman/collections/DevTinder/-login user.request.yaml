@@ -1,0 +1,15 @@
+$kind: http-request
+name: /login user
+description: ""
+url: http://localhost:3000/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\" : \"charu@gmail.com\",\r
+
+    \    \"password\" : \"Charu@321\"\r
+
+    }"
+order: 8000

@@ -4,10 +4,12 @@ const app = express();
 const User = require("./models/user");
 const {validateUser} = require("./utils/validation");
 const bcrypt = require("bcrypt");
-
-const {adminAuth , userAuth} = require("./middlewares/auth");
+const cookieParser = require("cookie-parser");
+const jwt = require("jsonwebtoken");
+const {userAuth} = require("./middlewares/auth");
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.post("/signup" ,async (req , res) => {
     try{
@@ -33,66 +35,6 @@ app.post("/signup" ,async (req , res) => {
     }
 })
 
-
-app.get("/user" , async (req , res) => {
-    try{
-        const userEmail = req.body.email;
-        const user = await User.findOne({email : userEmail})
-        if(!user){
-            res.status(404).send("user not found");
-        }
-        res.send(user);
-    }
-    catch(err){
-        res.status(400).send("error finding user :" + err.message);
-    }
-})
-
-app.get("/feed" , async(req , res) => {
-    try{
-        const users = await User.find();
-        if(users.length === 0){
-            res.status(404).send("users not found");
-        }
-        else{
-        res.send(users);
-        }
-    }
-    catch(err){
-        res.status(400).send("error finding users :" + err.message);
-    }
-
-})
-
-app.delete("/user" , async(req , res) => {
-    const userId = req.body.userId;
-    try{
-        const user = await User.findByIdAndDelete(userId);
-        res.send("user deleted successfully");
-    }
-    catch(err){
-        res.status(400).send("error deleting user :" + err.message);
-    }
-})
-
-app.patch("/user/:userId" , async(req , res) => {
-    const userId = req.params?.userId;
-    const data = req.body;
-
-    try{
-        const ALLOWED_UPDATES = ["skills" , "about" , "age"];
-        const isUpdateAllowed = Object.keys(data).every((key) => ALLOWED_UPDATES.includes(key));
-        if(!isUpdateAllowed){
-            throw new Error("invalid updates");
-        }
-        const user = await User.findOneAndUpdate({ _id: userId }, data, { runValidators: true });
-        res.send("user updated successfully");
-    }
-    catch(err){
-        res.status(400).send("error updating user :" + err.message);
-    }
-})
-
 app.post("/login" , async(req , res) => {
     try{
     const {email , password} = req.body;
@@ -101,15 +43,30 @@ app.post("/login" , async(req , res) => {
     if(!user){
         throw new Error("INVALID CREDENTIALS");
     }
-    const isPasswordValid = await bcrypt.compare(password , user.password);
+    const isPasswordValid = await user.validatePassword(password);
     if(!isPasswordValid){
         throw new Error("INVALID CREDENTIALS");
     }
-    res.send("login successful!!!");
+    else{
+       const token = await user.getJWT();
+        res.cookie("token" , token , {
+            expires : new Date(Date.now() + 8 * 360000)
+        }); 
+        res.send("login successful!!!");
+    }
 }
 catch(err){
     res.status(400).send("ERROR :" + err.message);
 }
+})
+
+app.get("/profile" ,userAuth, async(req , res) => {
+    try{
+    const user = req.user;
+    res.send(user);
+    }catch(err){
+        res.status(400).send("ERROR :"+err.message) 
+    }
 })
 
 connectDB().then(() => {
