@@ -8,9 +8,7 @@ const jwt = require("jsonwebtoken");
 const authRouter = express.Router();
 authRouter.post("/signup" ,async (req , res) => {
     try{
-
         validateUser(req);
-
         const {firstName , lastName , email , contact , password} = req.body;
 
         const passwordHash = await bcrypt.hash(password , 10);

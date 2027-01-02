@@ -20,5 +20,4 @@ const validateEditProfileData = (req) => {
     const isEditAllowed =  Object.keys(req.body).every((field) => allowedEditFields.include(fields))
     return isEditAllowed;
 }
-module.exports = {validateUser};
-module.exports = {validateEditProfileData};
+module.exports = {validateUser , validateEditProfileData};

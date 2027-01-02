@@ -34,7 +34,7 @@ connectionRequestSchema.pre("save" , function(next){
     if(connectionRequest.toUserId.equals(connectionRequest.fromUserId)){
         throw new Error("cannot sent connection request to yourself")
     }
-    next();
+    next;
 })
 
 
